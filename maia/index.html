@@ -31,7 +31,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .titre{font-weight:600;font-size:clamp(21px,2vw,32px);line-height:1.2;letter-spacing:-.02em;margin-top:.7em;max-width:15em;text-wrap:balance;color:var(--miel)}
 .texte{font-size:clamp(16px,1.25vw,20px);line-height:1.5;margin-top:.7em;max-width:32ch;color:#E9E1EF;text-wrap:pretty}
 .grand{font-weight:700;font-size:clamp(40px,5vw,84px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
-.nom{font-size:1.75em}.slogan{display:block;font-size:1.3em;line-height:1.35;color:#fff}
+.slogan{display:block;font-size:1.3em;line-height:1.35;color:#fff}
 .cadre{list-style:none;padding:0;margin-top:1.1em;display:flex;flex-direction:column;gap:9px}
 .cadre li{font-weight:600;font-size:clamp(16px,1.3vw,21px);display:flex;gap:.6em;align-items:center}
 .cadre svg{width:1.35em;height:1.35em;flex:none}
@@ -166,7 +166,7 @@ nav{grid-area:nav;display:flex;align-items:center;gap:clamp(10px,1.4vw,22px);z-i
   .logo img{height:32px}.recit{padding:10px 0 0;min-height:118px}
   .situation{font-size:clamp(27px,7.6vw,48px)}
   .titre{font-size:19px;margin-top:5px}.recit .texte{font-size:15px;margin-top:3px;max-width:none;line-height:1.38}.avec .texte{display:none}
-  .grand{font-size:clamp(27px,8vw,48px)}.cadre{margin-top:6px;gap:3px}.cadre li{font-size:15px}
+  .grand{font-size:clamp(27px,8vw,48px);padding-top:.35em}.cadre{margin-top:6px;gap:3px}.cadre li{font-size:15px}
   .site{margin-top:8px;padding:.45em 1.1em;font-size:15px;}.invite{margin-top:5px;font-size:14px;padding:.25em .9em}
   nav{padding-top:8px;gap:11px}.lecture{width:44px;height:44px}.heures{gap:4px}.heures button{font-size:12px}
   .long{display:none}.court{display:inline}.son{top:max(8px,env(safe-area-inset-top));right:12px}
@@ -351,7 +351,7 @@ const QCM = { bonne:0, retour:['<p><b>C’est exact !</b></p><p>La membrane plas
 const CHAPITRES = ['En amphi','En groupe','En exercices','À son bureau','Le soir'];
 const COURTS = ['Amphi','Groupe','Exos','Bureau','Soir'];
 const SCENES = [
-{ ouverture:1, h:'08:15', lieu:'facade', duree:M*3, grand:'<span class="nom">Maia</span>', texte:'<span class="slogan">L’assistant personnel des étudiants de forma</span>' },
+{ ouverture:1, h:'08:15', lieu:'facade', duree:M*3, grand:'Ton assistant Maia', texte:'<span class="slogan">L’assistant personnel des étudiants de forma</span>' },
 { ch:0, h:'10:24', lieu:'amphi', duree:M*6, situation:'En cours, dans l’amphi', titre:'Une notion lui échappe', texte:'Une question discrète à Maia, et le cours continue.',
   fil:[['moi',3.6,'C’est quoi un endosome ?'],['maia',5,'<p>Une <b>vésicule intracellulaire</b> qui joue un rôle clé dans le transport et le tri des molécules.</p>'],['moi',7.2,'Je note quoi dans mon cours ?',1],['maia',8.8,'<p>La <b>définition</b> et un petit <b>schéma</b>. Ce soir, complète-les de mémoire.</p>']] },
 { ch:1, h:'14:10', lieu:'groupe', tablette:1, duree:M*6, situation:'En révision, à plusieurs', titre:'Des flashcards pour s’interroger', texte:'Maia donne la méthode et envoie le lien.',
