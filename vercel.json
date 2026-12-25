@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/la-prepa-lps",
+      "destination": "https://la-prepa-lps-formascience.vercel.app",
+      "permanent": false
+    }
+  ]
+}
