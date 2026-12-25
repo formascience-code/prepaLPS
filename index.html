@@ -303,7 +303,7 @@ function facade(){
     +forme(`M${x-7},${y+h}V${y-4}Q${x+w/2},${y-26} ${x+w+7},${y-4}V${y+h}Z`,C.gres)+forme(`M${x},${y+h}V${y+2}Q${x+w/2},${y-17} ${x+w},${y+2}V${y+h}Z`,'#5A6872')+rect(x+w/2-3,y-7,6,h+7,'#fff')+rect(x,y+h*.35,w,5,'#fff')+rect(x,y+h*.68,w,5,'#fff');
   return rect(100,50,800,600,'#F3E2D2')+rect(100,384,800,15,C.gres)+[0,1,2,3,4,5,6,7,8,9].map(i=>rect(100,60+i*60,i%2?52:66,54,C.gres,2)+rect(i%2?848:834,60+i*60,66,54,C.gres,2)).join('')
     +f(262,190,70,150)+f(465,170,70,170)+f(668,190,70,150)
-    +rect(222,470,76,120,C.gres,3)+rect(232,480,56,100,'#5A6872')+trait('M244,480v100M260,480v100M276,480v100',C.encre,3)+rect(702,470,76,120,C.gres,3)+rect(712,480,56,100,'#5A6872')+trait('M724,480v100M740,480v100M756,480v100',C.encre,3)
+    +rect(222,470,76,120,C.gres,3)+rect(232,480,56,100,'#5A6872')+rect(257,480,6,100,'#fff')+rect(232,512,56,5,'#fff')+rect(232,546,56,5,'#fff')+rect(702,470,76,120,C.gres,3)+rect(712,480,56,100,'#5A6872')+rect(737,480,6,100,'#fff')+rect(712,512,56,5,'#fff')+rect(712,546,56,5,'#fff')
     +forme('M385,650V455Q500,372 615,455V650Z',C.gres)+forme('M412,650V478Q500,414 588,478V650Z',C.encre)+forme('M412,650V478Q440,456 470,448V650Z','#5B4038')+rect(422,500,38,52,'none',2,'stroke="#46302A" stroke-width="4"')+rect(422,570,38,62,'none',2,'stroke="#46302A" stroke-width="4"')
     +rect(100,646,800,80,'#CFC6C8')+rect(100,646,800,9,'#B7ACB0')
     +trait('M500,398L560,300',C.encre,6)+`<g transform="translate(556 296)"><g class="flotte">${forme('M4,0L96,22L88,112L-32,56Z',C.prune)}${abeille(42,54,.7)}</g></g>`;
@@ -347,8 +347,8 @@ const SCENES = [
   fond:()=>rect(100,50,800,680,'#F7EFE3')+fenetre(200,180,150,190)+pot(230,378,.55)
     +rect(455,170,190,170,C.pin2,6)+rect(465,180,170,150,C.prune,3)+mot(550,216,23,'Plat du jour',C.creme,600,milieu)+trait('M490,244H610M505,268H595M520,292H580',C.lilas2,4)+lambris(400,240)+rect(100,640,800,90,'#7B6A6C')
     +suspension(310,130)+suspension(730,130),
-  devant:()=>elle(412,530,1.08,{vers:.4,bras1:[10,-62],bras2:[26,-126],geste:[,main(12,.9)]})
-    +perso(588,530,1.08,{...INES,vers:-.4,bras1:[14,-70],bras2:[10,-62],geste:[main(6,1.2)]})
+  devant:()=>elle(412,530,1.08,{assis:1,vers:.4,bras1:[10,-62],bras2:[26,-126],geste:[,main(12,.9)]})
+    +perso(588,530,1.08,{...INES,assis:1,vers:-.4,bras1:[14,-70],bras2:[10,-62],geste:[main(6,1.2)]})
     +tableRonde(500,556,218,50,704)
     +[[425,532],[575,532],[372,566],[628,566]].map(p=>assiette(...p)).join('')
     +rect(488,508,24,44,'#DCE8EC',5)+[[455,574],[540,580],[500,592]].map(([x,y])=>rect(x-9,y-30,18,32,'#DCE8EC',4,'opacity=".9"')).join('')
