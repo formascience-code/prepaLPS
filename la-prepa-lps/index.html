@@ -38,6 +38,7 @@ body{
 .texte{color:var(--doux);font-size:clamp(16px,1.25vw,20px);line-height:1.55;margin-top:.7em;max-width:34ch;text-wrap:pretty}
 .intro .jour{font-size:clamp(38px,4.7vw,76px);line-height:1.06;text-wrap:balance}
 .neuf{animation:monte .6s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
+.site:hover{filter:brightness(1.35)}
 .site{display:inline-block;margin-top:1.4em;padding:.75em 1.5em;border-radius:99px;background:var(--prune);color:#fff;font-weight:600;text-decoration:none}
 
 /* ---------- Scène ---------- */
@@ -579,7 +580,7 @@ function montrer(i, suite){
   const r = $('recit'); r.dataset.jour = s.intro ? '' : s.jour; r.classList.toggle('intro', !!s.intro);
   const e2 = t => t.replace(/(\d)e année/g, '$1<sup style="font-size:.65em;line-height:0">e</sup> année');
   r.innerHTML = s.intro
-    ? `<h1 class="jour neuf">${s.grand}</h1><p class="texte neuf" style="--d:.15s">${s.texte}</p>${s.fin ? '<a class="site neuf" style="--d:.3s" href="https://www.formascience.fr">www.formascience.fr</a>' : ''}`
+    ? `<h1 class="jour neuf">${s.grand}</h1><p class="texte neuf" style="--d:.15s">${s.texte}</p>${s.fin ? '<a class="site neuf" style="--d:.3s" href="https://formascience.fr/" target="_blank" rel="noopener">Visiter formascience.fr<svg viewBox="0 0 20 20" width="1em" height="1em" style="margin-left:.6em;vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4.500l5.500 5.500-5.500 5.500"/></svg></a>' : ''}`
     : `<h1 class="jour ${meme ? '' : 'neuf'}">${JOURS[s.jour]}</h1><p class="heure neuf" style="--d:.08s">${s.moment}</p>
        <h2 class="titre neuf" style="--d:.14s">${s.titre}</h2><p class="texte neuf" style="--d:.22s">${e2(s.texte)}</p>`;
   boutons.forEach((b,k) => k === s.jour && !s.intro ? b.setAttribute('aria-current','true') : b.removeAttribute('aria-current'));
