@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>La Prépa LPS à formascience</title>
 <meta name="description" content="Cahier de vacances, prérentrée, année universitaire et réussite : la Prépa LPS à formascience, Strasbourg.">
 <meta name="theme-color" content="#ffffff">
@@ -127,12 +127,46 @@ nav button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;mi
   .long{display:none}.court{display:inline}
   .son{top:14px}
 }
+/* Téléphone debout : tout tient dans l’écran, quelle que soit sa hauteur */
+@media (max-width:600px) and (max-aspect-ratio:1/1){
+  html,body{position:fixed;inset:0;height:auto;width:100%;overscroll-behavior:none}
+  .page{height:100%;padding:max(12px,env(safe-area-inset-top)) 18px max(12px,env(safe-area-inset-bottom))}
+  .scene{margin:8px -18px 0}
+  .recit{min-height:198px;padding-top:10px}
+  .texte{line-height:1.45}
+  nav{padding-top:6px;gap:12px}.lecture{width:46px;height:46px}
+  .jours{gap:6px}.jours button{font-size:12px;letter-spacing:-.02em;white-space:nowrap}
+  .son{top:max(9px,env(safe-area-inset-top));right:14px}
+}
+@media (max-width:600px) and (max-aspect-ratio:1/1) and (min-height:740px){
+  .recit{min-height:246px}
+  .jour{font-size:clamp(32px,9.2vw,44px)}.intro .jour{font-size:clamp(36px,10.4vw,46px)}
+  .heure{font-size:18px}.titre{font-size:clamp(21px,6vw,26px)}.texte{font-size:18px}
+}
+@media (max-width:600px) and (max-aspect-ratio:1/1) and (max-height:600px){
+  .recit{min-height:168px;padding-top:6px}
+  .jour{font-size:28px}.intro .jour{font-size:30px}
+  .heure{font-size:15px}.titre{font-size:20px}.texte{font-size:15px;line-height:1.4}
+  .site{margin-top:.6em;padding:.6em 1.3em}
+}
+@media (max-width:374px) and (max-aspect-ratio:1/1){
+  .logo img{height:30px}.son.attente{font-size:13px;padding:0 12px 0 8px;gap:5px}
+  .jours button{font-size:11px}
+}
+@media (max-width:349px) and (max-aspect-ratio:1/1){
+  .jours button .court{visibility:hidden}.jours button[aria-current] .court{visibility:visible}
+  .jours button:last-child{text-align:right}
+  .titre{font-size:18px}.texte{font-size:14px}
+}
 /* Écran très bas : téléphone à l’horizontale */
 @media (max-height:480px) and (min-aspect-ratio:1/1){
   .page{padding-block:10px;grid-template:"logo scene" auto "recit scene" 1fr "nav nav" auto / 40% 1fr}
   .logo img{height:28px}.recit{padding:10px 0 0;min-height:0}
   .jour,.intro .jour{font-size:34px}.titre{font-size:18px}.texte{font-size:14px;line-height:1.4}.heure{font-size:14px;margin-top:.2em}
-  nav{padding-top:4px}.site{margin-top:.5em;padding:.5em 1.2em}
+  html,body{position:fixed;inset:0;height:auto;width:100%;overscroll-behavior:none}
+  .page{height:100%;padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right))}
+  nav{padding:4px 132px 0 0}.son{top:auto;bottom:max(10px,env(safe-area-inset-bottom));right:max(16px,env(safe-area-inset-right))}
+  .long{display:none}.court{display:inline}.site{margin-top:.5em;padding:.5em 1.2em}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}
@@ -302,10 +336,15 @@ const etagere = (x,y,w,rangs,graine=1) => { let r=graine, h=() => (r=(r*73+41)%1
   const teintes=[C.prune,C.lilas2,C.creme,C.mauve,C.miel2,C.bordeaux,C.gris,C.prune2];
   for(let i=0;i<rangs;i++){ let a=x+6; const bas=y+i*92+80; while(a<x+w-24){ const l=13+h()*14, H=50+h()*24; if(h()<.1){a+=20;continue} t+=rect(a,bas-H,l,H,teintes[Math.floor(h()*8)],1.5); a+=l+2 } t+=rect(x,bas,w,9,'#B98F5E'); }
   return t; };
-const panneau = (x,y,w,h,contenu,delai=.4,fond='#fff') => `<g transform="translate(${x} ${y})"><g class="pop" ${d(delai)}><g filter="url(#ombre)">${rect(0,0,w,h,fond,20)}</g>${contenu}</g></g>`;
+/* Sur téléphone, les textes du dessin sont agrandis. x peut être [x, y, échelle, x, y] : les trois derniers servent au téléphone. */
+const compact = matchMedia('(max-width:600px),(max-height:480px)');
+const borne = (v,a,b) => Math.max(a, Math.min(b, v));
+const panneau = (p,...reste) => { if (!Array.isArray(p)) return cadre(p,reste[0],1,...reste.slice(1)); const [x,y,k,mx,my] = p; return compact.matches ? cadre(mx,my,k,...reste) : cadre(x,y,1,...reste); };
+const cadre = (x,y,k,w,h,contenu,delai=.4,fond='#fff') => `<g transform="translate(${x} ${y}) scale(${k})"><g class="pop" ${d(delai)}><g filter="url(#ombre)">${rect(0,0,w,h,fond,20)}</g>${contenu}</g></g>`;
 const bulle = (x,y,lignes,cote,delai,f='#fff',c=C.prune,l) => { const w=l||Math.max(...lignes.map(t=>t.length))*13.4+44, h=lignes.length*31+26;
-  return `<g transform="translate(${x} ${y})"><g class="pop" ${d(delai)}><g filter="url(#ombre)">${forme(cote<0?`M34,${h-4}L24,${h+22}L62,${h-4}Z`:`M${w-34},${h-4}L${w-24},${h+22}L${w-62},${h-4}Z`,f)}${rect(0,0,w,h,f,20)}</g>${lignes.map((t,i)=>mot(w/2,37+i*31,24,t,c,600,milieu)).join('')}</g></g>`; };
-const etiquette = (x,y,t,delai=.7,f=C.prune) => { const w=t.length*13+38; return `<g transform="translate(${x-w/2} ${y})"><g class="pop" ${d(delai)}>${rect(0,0,w,40,f,20)}${mot(w/2,28,22,t,'#fff',600,milieu)}</g></g>`; };
+  const k = compact.matches ? 1.28 : 1, bx = borne(x - w*(k-1)/2, 82, 918 - w*k), by = y - h*(k-1);
+  return `<g transform="translate(${bx} ${by}) scale(${k})"><g class="pop" ${d(delai)}><g filter="url(#ombre)">${forme(cote<0?`M34,${h-4}L24,${h+22}L62,${h-4}Z`:`M${w-34},${h-4}L${w-24},${h+22}L${w-62},${h-4}Z`,f)}${rect(0,0,w,h,f,20)}</g>${lignes.map((t,i)=>mot(w/2,37+i*31,24,t,c,600,milieu)).join('')}</g></g>`; };
+const etiquette = (x,y,t,delai=.7,f=C.prune) => { const w=t.length*13+38, k=compact.matches ? 1.28 : 1; return `<g transform="translate(${borne(x-w*k/2, 82, 918-w*k)} ${y-20*(k-1)}) scale(${k})"><g class="pop" ${d(delai)}>${rect(0,0,w,40,f,20)}${mot(w/2,28,22,t,'#fff',600,milieu)}</g></g>`; };
 const coche = (x,y,delai,c=C.miel,s=1) => trait(`M${x},${y}l${7*s},${8*s}l${14*s},${-17*s}`,c,5,`pathLength="1" class="trace" style="--d:${delai}s;--t:.3s"`);
 const chaise = (x,y,c='#6B4FA0') => rect(x-52,y-92,104,70,c,22)+trait(`M${x-40},${y-24}V${y+30}M${x+40},${y-24}V${y+30}`,C.encre,7);
 const abeille = (x,y,s,c='#fff') => place(x,y,`<g fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"><path d="M-6,-14C-30,-34 -52,-22 -40,-8C-32,0 -16,-4 -6,-8M6,-14C30,-34 52,-22 40,-8C32,0 16,-4 6,-8M-3,-30q-2,-9 -9,-11M3,-30q2,-9 9,-11"/></g>${rond(0,-24,8,c)}${forme('M-10,-12H10V-5H-10ZM-13,0H13V7H-13ZM-11,12H11L7,20H-7Z',c)}`,s);
@@ -365,7 +404,7 @@ const SCENES = [
 { jour:0, moment:'De fin juin à mi-juillet', duree:M*3, titre:'Trois cahiers dans la valise', texte:'Chimie, physique et maths : elle les retrouve sur la plateforme e-learning.',
   fond:()=>rect(100,50,800,680,'#E9E2EE')+rect(100,640,800,90,'#8D7F99')+`<svg x="150" y="200" width="700" height="270" viewBox="0 150 700 270" preserveAspectRatio="xMidYMid slice" style="overflow:hidden">${rect(0,0,900,420,'#DCEBEF')}${rond(150,215,30,C.miel2)}<g style="animation:defile 7s linear infinite">${paysage()}</g></svg>`+rect(150,200,700,270,'none',26,'stroke="#fff" stroke-width="16"')+rect(100,96,800,18,'#CFC4D8')+valises(),
   devant:()=>`<g style="animation:cahote ${TEMPS}s ease-in-out infinite alternate">${rect(176,398,56,236,C.prune2,24)}${rect(176,590,170,54,C.prune2,20)}${profil(275,586,1.12,1,{...ELLE,sansChaise:1,penche:2,bras1:[44,50],bras2:[48,40],geste:[main(5,.3)]})}${rect(362,540,150,12,C.blanc,5)}${trait('M500,552V640',C.gris,8)}${ordi(440,540,.72)}</g>`
-    +panneau(520,118,390,352, forme('M0,72V20Q0,0 20,0H370Q390,0 390,20V72Z',C.prune)+mot(26,46,25,'Plateforme e-learning',C.blanc,700)
+    +panneau([520,118,1.22,428,56],390,352, forme('M0,72V20Q0,0 20,0H370Q390,0 390,20V72Z',C.prune)+mot(26,46,25,'Plateforme e-learning',C.blanc,700)
       +[['Chimie',C.miel],['Physique',C.lilas2],['Maths',C.bordeaux]].map(([t,c],i)=>`<g class="pop" ${d(.8+i*TEMPS)}>${cahier(72+i*122,168,t,c,.9)}</g>`).join('')
       +`<g class="monte" ${d(2.6)}>${rect(26,272,338,52,C.creme,26)}${mot(195,306,22,'Mes cahiers de vacances',C.prune,600,milieu)}</g>`,.3) },
 
@@ -378,7 +417,7 @@ const SCENES = [
     +profil(336,640,1.08,1,{...ELLE,ete:1,bas:C.lilas,sansChaise:1,pieds:PEAU[1],penche:-20,bras1:[52,52],bras2:[56,46],geste:[{...main(4,.5),main:`<g transform="rotate(16)">${rect(-8,-52,58,70,melange(C.miel,'#FFFFFF',.55),4)}${rect(-8,-52,8,70,C.prune,3)}</g>`}]})+'</g>'
     +place(640,690,forme('M-46,0L-38,-44H38L46,0Z','#E2C48E')+rect(-34,-74,20,32,'#E2C48E')+rect(14,-74,20,32,'#E2C48E')+trait('M24,-74V-104',C.prune,4)+forme('M24,-104l24,9 -24,9Z',C.bordeaux))
     +`<g class="saute" style="--h:-46px;--t:${TEMPS*2}s">${rond(800,664,30,C.blanc)}${forme('M800,634A30,30 0 0 1 826,679L800,664Z',C.miel)}${forme('M774,679A30,30 0 0 1 800,634L800,664Z',C.lilas2)}</g>`
-    +panneau(560,82,350,242, [['Chimie','2 H₂ + O₂ → 2 H₂O',C.miel],['Physique','v = d / t',C.lilas2],['Maths','f(x) = x² ,  f’(x) = 2x',C.bordeaux]].map(([t,e,c],i)=>{ const y=16+i*72, q=.7+i*TEMPS*3;
+    +panneau([560,82,1.32,452,36],350,242, [['Chimie','2 H₂ + O₂ → 2 H₂O',C.miel],['Physique','v = d / t',C.lilas2],['Maths','f(x) = x² ,  f’(x) = 2x',C.bordeaux]].map(([t,e,c],i)=>{ const y=16+i*72, q=.7+i*TEMPS*3;
       return rect(16,y,318,64,C.creme,12)+rect(16,y,10,64,c,5)+mot(42,y+27,22,t,C.prune,700)+`<g class="fondu" ${d(q)}>${mot(42,y+52,18.5,e,C.mauve,600)}</g>`+rond(300,y+32,19,C.blanc)+`<g class="pop" ${d(q+TEMPS*1.5)}>${rond(300,y+32,19,C.prune)}</g>`+coche(291,y+31,q+TEMPS*1.5+.1,'#fff',.85)}).join(''),.25) },
 
 /* ---------- 2. PRÉRENTRÉE ---------- */
@@ -396,8 +435,8 @@ const SCENES = [
     +trait('M222,310V424M222,368H492',C.gris,4)+trait('M222,368C242,300 262,300 282,368S322,436 342,368S382,300 402,368S442,436 462,368',C.miel,5,'pathLength="1" class="trace" style="--d:1.5s;--t:1.8s"')
     +perso(598,556,1.04,{...CECILE,debout:1,vers:-.7,bras1:[76,34],bras2:[10,-24],geste:[{a:`class="tourne" style="--r:8deg;--t:${TEMPS*2}s"`,main:rect(-3,-24,6,24,C.prune,3)}]}),
   devant:()=>`<g clip-path="url(#arche)">${perso(215,764,1.04,{...SAM,dos:1})}${chaise(215,774)}${elle(370,764,1.04,{dos:1})}${chaise(370,774)}${perso(740,764,1.04,{...LEA,dos:1})}${chaise(740,774)}</g>`
-    +panneau(668,112,244,244, mot(122,44,26,'2 semaines',C.prune,700,milieu)+[0,1].map(s=>mot(20,82+s*82,18,'Semaine '+(s+1),C.mauve,600)+['L','M','M','J','V'].map((j,i)=>{const x=20+i*42,y=92+s*82;return rect(x,y,36,44,C.creme,8)+`<g class="pop" ${d(.8+(s*5+i)*.3)}>${rect(x,y,36,44,s?C.lilas2:C.miel,8)}${mot(x+18,y+30,18,j,C.prune,700,milieu)}</g>`}).join('')).join(''),.3)
-    +etiquette(598,250,'Cécile',.6) },
+    +panneau([668,112,1.15,638,18],244,244, mot(122,44,26,'2 semaines',C.prune,700,milieu)+[0,1].map(s=>mot(20,82+s*82,18,'Semaine '+(s+1),C.mauve,600)+['L','M','M','J','V'].map((j,i)=>{const x=20+i*42,y=92+s*82;return rect(x,y,36,44,C.creme,8)+`<g class="pop" ${d(.8+(s*5+i)*.3)}>${rect(x,y,36,44,s?C.lilas2:C.miel,8)}${mot(x+18,y+30,18,j,C.prune,700,milieu)}</g>`}).join('')).join(''),.3)
+    +etiquette(...(compact.matches?[612,628]:[598,250]),'Cécile',.6) },
 
 { jour:1, moment:'En petits groupes', duree:M*2.5, titre:'Travailler ensemble', texte:'On s’explique les exercices, on apprend à se connaître.',
   fond:()=>rect(100,50,800,680,'#F1E9E0')+fenetre(420,170,160,200)+pot(840,650,1.3)+parquet(),
@@ -422,12 +461,12 @@ const SCENES = [
   fond:()=>rect(100,50,800,680,'#F6EDE4')+portes(200,250,150,352)+fenetre(415,190,120,250)+parquet(600)+rect(100,690,800,40,'#D9BD94'),
   devant:()=>[[185,TOM],[345,LEA],[505,INES]].map(([x,q],i)=>perso(x,556,.76,{...q,baisse:1,assis:1,bras1:ECRIT[0],bras2:ECRIT[1],geste:[,main(4,.6+i*.2)]})+table(x-72,547,144,640,'#4A3D55')+tablette(x-4,547,52)).join('')
     +[[265,ELLE],[450,SAM]].map(([x,q],i)=>perso(x,608,1,{...q,baisse:1,assis:1,bras1:ECRIT[0],bras2:ECRIT[1],geste:[,main(6,.45+i*.2)]})+table(x-88,597,176,706,'#4A3D55')+tablette(x-4,597,72)).join('')
-    +panneau(570,130,350,300, mot(28,52,25,'Relevé de notes',C.prune,700)+trait('M30,254H320',C.gris,4)
+    +panneau([570,130,1.2,496,40],350,300, mot(28,52,25,'Relevé de notes',C.prune,700)+trait('M30,254H320',C.gris,4)
       +[70,96,88,122,150].map((h,i)=>rect(38+i*56,252-h,40,h,i===4?C.miel:C.lilas2,7,`style="transform-box:fill-box;transform-origin:bottom;animation:barre .45s ${.8+i*.3}s both"`)).join('')+mot(174,284,18,'semaine après semaine',C.mauve,400,milieu),.3) },
 
 { jour:2, moment:'Chaque semaine', duree:M*2.5, titre:'Le brief par parcours', texte:'Mazen fait le point : les priorités, les échéances, les dates à la fac.',
   fond:()=>rect(100,50,800,680,'#F1ECE8')+rect(100,640,800,90,'#D5CCD2')+perso(262,556,1.02,{...MAZEN,debout:1,vers:.6,bras1:[10,-20],bras2:[72,38],geste:[,{a:`class="tourne" style="--r:7deg;--t:${TEMPS*2}s"`}]}),
-  devant:()=>panneau(385,140,440,330, mot(32,58,29,'Brief de la semaine',C.prune,700)+[['Les priorités',C.miel],['Les échéances',C.lilas2],['Les dates à la fac',C.prune]].map(([t,c],i)=>`<g class="monte" ${d(.8+i*TEMPS*2)}>${rect(32,90+i*76,376,60,C.creme,14)}${rect(46,104+i*76,32,32,c,8)}${coche(52,120+i*76,1.1+i*TEMPS*2,i===2?'#fff':C.prune,.95)}${mot(94,128+i*76,24,t,C.prune,600)}</g>`).join(''),.3)
+  devant:()=>panneau([385,140,1.17,402,96],440,330, mot(32,58,29,'Brief de la semaine',C.prune,700)+[['Les priorités',C.miel],['Les échéances',C.lilas2],['Les dates à la fac',C.prune]].map(([t,c],i)=>`<g class="monte" ${d(.8+i*TEMPS*2)}>${rect(32,90+i*76,376,60,C.creme,14)}${rect(46,104+i*76,32,32,c,8)}${coche(52,120+i*76,1.1+i*TEMPS*2,i===2?'#fff':C.prune,.95)}${mot(94,128+i*76,24,t,C.prune,600)}</g>`).join(''),.3)
     +etiquette(262,246,'Mazen',.6)
     +`<g clip-path="url(#arche)">${[INES,ELLE,LEA,SAM].map((q,i)=>perso(410+i*133,762,1.02,{...q,dos:1,coif:q===INES?'carre':q.coif})+chaise(410+i*133,772)).join('')}</g>` },
 
@@ -442,7 +481,7 @@ const SCENES = [
   fond:()=>rect(100,50,800,480,'#ECE6EC')+fenetre(185,250,90,190)+fenetre(725,250,90,190)+rect(100,520,800,210,'#D5CCD2'),
   devant:()=>{ const rang=(xs,y,s,qs,sol)=>xs.map((x,i)=>perso(x,y,s,{...qs[i%qs.length],baisse:1,assis:1,bras1:ECRIT[0],bras2:ECRIT[1],geste:[,main(6,.4+(i*37%5)*.09)]})+table(x-80*s,y-9*s,160*s,y+96*s,'#FFFFFF')+forme(`M${x-26*s},${y-15*s}H${x+22*s}L${x+28*s},${y-2*s}H${x-32*s}Z`,C.miel2)).join('');
     return rang([250,375,500,625,750],472,.6,[TOM,INES,SAM,ZOE,LEA])+rang([210,403,597,790],545,.8,[LEA,SAM,TOM,INES])+rang([270,500,730],616,1,[ZOE,ELLE,SAM])
-      +panneau(335,92,330,186, mot(165,48,27,'Examen blanc',C.prune,700,milieu)+rond(66,118,38,C.lilas)+`<g transform="translate(66 118)"><g style="animation:tour 5s linear infinite">${trait('M0,0V-26',C.prune,5)}</g>${rond(0,0,5,C.prune)}</g>`+rect(124,96,178,14,C.lilas,7)+rect(124,96,178,14,C.miel,7,`class="large" style="--d:.6s;--t:4s"`)+mot(124,142,18,'Silence, ça réfléchit',C.mauve,400),.2); } },
+      +panneau([335,92,1.38,272,42],330,186, mot(165,48,27,'Examen blanc',C.prune,700,milieu)+rond(66,118,38,C.lilas)+`<g transform="translate(66 118)"><g style="animation:tour 5s linear infinite">${trait('M0,0V-26',C.prune,5)}</g>${rond(0,0,5,C.prune)}</g>`+rect(124,96,178,14,C.lilas,7)+rect(124,96,178,14,C.miel,7,`class="large" style="--d:.6s;--t:4s"`)+mot(124,142,18,'Silence, ça réfléchit',C.mauve,400),.2); } },
 
 { jour:2, moment:'Avec le prof référent', duree:M*2.5, titre:'Le bilan individuel', texte:'Un face-à-face pour ajuster sa méthode et garder confiance.',
   fond:()=>rect(100,50,800,680,'#F3E9DF')+fenetre(425,230,150,200,'#F3DDC4')+rond(235,330,50,'#fff')+rond(235,330,41,'#DDE6EA')
@@ -457,13 +496,13 @@ const SCENES = [
     return tableRonde(500,582,120,24,704)+livre(462,580,74,C.miel)+livre(545,582,74)
       +perso(500,514,1.02,{...ZOE,haut:C.prune,bas:'#5B6486',debout:1,vers:-.3,bras1:[34,-70],bras2:[20,-70],detail:badge,geste:[main(12,TEMPS*2)]})+tableRonde(500,582,120,24,704)+livre(462,580,74,C.miel)+livre(545,582,74)
       +profil(290,590,1.1,1,{...ELLE,bras1:[36,58],bras2:[40,40]})+profil(710,590,1.1,-1,{...SAM,haut:C.lilas2,bras1:[40,60],bras2:[44,40],geste:[main(12,TEMPS*2)]})
-      +bulle(165,150,['Comment tu','t’organisais ?'],1,.6)+bulle(655,165,['Je te montre !'],-1,1.8,C.prune,'#fff')+etiquette(500,84,'Étudiants pilotes',.3,C.bordeaux); } },
+      +bulle(165,150,['Comment tu','t’organisais ?'],1,.6)+bulle(655,165,['Je te montre !'],-1,1.8,C.prune,'#fff')+etiquette(500,compact.matches?44:84,'Étudiants pilotes',.3,C.bordeaux); } },
 
 { jour:2, moment:'À tout moment', duree:M*3, titre:'Maïa, formaOS et la Ruche', texte:'Trois outils pour poser ses questions, créer ses fiches et s’entraîner.',
   fond:()=>rect(100,50,800,680,'#F3E9DC')+etagere(150,170,700,4,23)+parquet(),
   devant:()=>elle(500,604,1.06,{assis:1,bras1:ECRIT[0],bras2:ECRIT[1],geste:[main(4,.35),main(4,.3)]})+table(270,592,460,706,'#EBCFA2',C.pin2)+ordi(500,588,1)+livre(350,588,90,C.bordeaux)+tasse(655,586,C.lilas2)
     +[['Maïa',['Tes questions','sur WhatsApp'],C.vert2,chat],['formaOS',['Tes fiches','à la demande'],C.miel,feuille],['La Ruche',['Cours, QCM','et annales'],C.bordeaux,ruche]].map(([t,l,c,ic],i)=>
-      panneau(92+i*276,[150,104,150][i],262,222, rond(131,58,42,c)+place(131,60,ic(),.95)+mot(131,138,28,t,C.prune,700,milieu)+l.map((x,k)=>mot(131,170+k*27,21,x,C.mauve,400,milieu)).join(''),.4+i*TEMPS*2)).join('') },
+      panneau(92+i*276,[150,104,150][i],262,compact.matches?226:222, rond(131,58,42,c)+place(131,60,ic(),.95)+mot(131,138,compact.matches?33:28,t,C.prune,700,milieu)+l.map((x,k)=>mot(131,170+k*(compact.matches?29:27),compact.matches?26:21,x,compact.matches?C.prune:C.mauve,400,milieu)).join(''),.4+i*TEMPS*2)).join('') },
 
 { jour:2, moment:'Pour souffler', duree:M*2.5, titre:'Des activités toute l’année', texte:'Sport, jeux, méditation, loisirs créatifs : l’équilibre compte aussi.',
   fond:()=>rect(100,50,800,680,'#EFE8F2')+fenetre(300,190,170,220)+pot(560,640,1)+parquet()+`<ellipse cx="350" cy="692" rx="225" ry="24" fill="${C.bordeaux}"/>`,
@@ -508,8 +547,9 @@ $('scene').innerHTML = `<svg role="img" aria-labelledby="desc" preserveAspectRat
   <path d="M82,450A418,418 0 0 1 918,450" fill="none" stroke="${C.miel}" stroke-width="2.5" stroke-linecap="round"/>
   <g class="course" id="soleil"><circle cx="82" cy="450" r="15" fill="${C.miel}"/></g><g id="vues"></g></svg>`;
 const svg = $('scene').firstElementChild;
-const cadrer = () => svg.setAttribute('viewBox', vertical.matches ? '64 12 872 718' : '40 10 920 730');
-vertical.addEventListener('change', cadrer); cadrer();
+const cadrer = () => svg.setAttribute('viewBox', vertical.matches ? compact.matches ? '78 14 844 710' : '64 12 872 718' : '40 10 920 730');
+cadrer();
+[vertical,compact].forEach(m => m.addEventListener('change', () => { cadrer(); if (n >= 0) montrer(n); }));
 
 JOURS.forEach((j,i) => {
   const b = document.createElement('button');
@@ -564,6 +604,15 @@ addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft' && n > 0) montrer(n-1);
   else if (e.key === ' ' && !e.target.closest('button,a')) { e.preventDefault(); basculer(); }
 });
+// Au doigt : balayer vers la gauche pour avancer, vers la droite pour revenir
+let doigt = null;
+addEventListener('touchstart', e => { doigt = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
+addEventListener('touchend', e => {
+  if (!doigt) return;
+  const dx = e.changedTouches[0].clientX - doigt.clientX, dy = e.changedTouches[0].clientY - doigt.clientY; doigt = null;
+  if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)*1.5) return;
+  if (dx < 0 && n < SCENES.length-1) montrer(n+1); else if (dx > 0 && n > 0) montrer(n-1);
+}, {passive:true});
 function battement(t){
   const dt = Math.min((t - avant)/1000, .1); avant = t;
   if (joue) {
